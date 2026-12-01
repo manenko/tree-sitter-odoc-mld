@@ -47,7 +47,7 @@ This grammar was implemented entirely by [Claude](https://claude.ai/) (Anthropic
 | `@raise` / `@raises` | `@raise Not_found when ...` | `raise_tag` |
 | `@before` | `@before 1.0 old behavior` | `before_tag` |
 | `@see` | `@see <url>` `@see 'file'` `@see "doc"` | `see_tag` |
-| Hints | `@open` `@closed` `@inline` `@canonical` | `hint_tag` |
+| Hints | `@open` `@closed` `@inline` `@canonical Path` | `hint_tag` |
 
 ## Highlighting
 

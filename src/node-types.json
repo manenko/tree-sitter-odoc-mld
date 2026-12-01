@@ -21,7 +21,7 @@
     "fields": {
       "text": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "bold",
@@ -202,6 +202,11 @@
     }
   },
   {
+    "type": "canonical_path",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "center",
     "named": true,
     "fields": {
@@ -316,7 +321,7 @@
     "fields": {
       "text": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "bold",
@@ -673,7 +678,18 @@
   {
     "type": "hint_tag",
     "named": true,
-    "fields": {}
+    "fields": {
+      "path": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "canonical_path",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "inline_code",
@@ -1450,7 +1466,7 @@
       },
       "text": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "bold",
@@ -1548,7 +1564,7 @@
       },
       "text": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "bold",
@@ -1755,7 +1771,7 @@
     "fields": {
       "text": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "bold",
@@ -1946,7 +1962,7 @@
       },
       "text": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "bold",

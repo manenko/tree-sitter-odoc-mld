@@ -243,4 +243,7 @@
 (see_tag
   ref: (see_ref) @markup.link.url)
 
-(hint_tag) @keyword
+(hint_tag
+  ["@open" "@closed" "@inline" "@canonical"] @keyword)
+(hint_tag
+  path: (canonical_path) @markup.link.url)

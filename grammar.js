@@ -4,6 +4,9 @@
 // odoc markup is NOT Markdown. It uses {tag ...} delimiters for structured
 // content, [code] for inline code, and {[ ... ]} for code blocks.
 
+// The optional free text after a tag's arguments.
+const tagText = ($) => optional(field("text", repeat1($._inline)));
+
 module.exports = grammar({
   name: "odoc_mld",
 
@@ -293,17 +296,32 @@ module.exports = grammar({
     since_tag: ($) => seq("@since", field("value", $.tag_text)),
     version_tag: ($) => seq("@version", field("value", $.tag_text)),
 
-    deprecated_tag: ($) => seq("@deprecated", field("text", repeat1($._inline))),
-    return_tag: ($) => seq(choice("@return", "@returns"), field("text", repeat1($._inline))),
+    // The text of these tags is optional, because it often starts on
+    // the next line:
+    //   @raise Invalid_argument
+    //     if [n] is negative.
+    // The next line then parses as a paragraph of its own.
+    deprecated_tag: ($) => seq("@deprecated", tagText($)),
+    return_tag: ($) => seq(choice("@return", "@returns"), tagText($)),
 
-    param_tag: ($) => seq("@param", field("name", $.param_name), field("text", repeat1($._inline))),
-    raise_tag: ($) => seq(choice("@raise", "@raises"), field("name", $.exception_name), field("text", repeat1($._inline))),
-    before_tag: ($) => seq("@before", field("version", $.word), field("text", repeat1($._inline))),
+    param_tag: ($) => seq("@param", field("name", $.param_name), tagText($)),
+    raise_tag: ($) => seq(choice("@raise", "@raises"), field("name", $.exception_name), tagText($)),
+    before_tag: ($) => seq("@before", field("version", $.word), tagText($)),
 
-    see_tag: ($) => seq("@see", field("ref", $.see_ref), field("text", repeat1($._inline))),
+    see_tag: ($) => seq("@see", field("ref", $.see_ref), tagText($)),
     see_ref: () => choice(/<[^>]+>/, /'[^']+'/, /"[^"]+"/),
 
-    hint_tag: () => choice("@open", "@closed", "@inline", "@canonical"),
+    // @canonical takes the path of the module or type it documents:
+    // @canonical Foo.Bar.t
+    hint_tag: ($) =>
+      choice(
+        "@open",
+        "@closed",
+        "@inline",
+        seq("@canonical", optional(field("path", $.canonical_path))),
+      ),
+
+    canonical_path: () => /[A-Za-z_][A-Za-z0-9_.']*/,
 
     tag_text: () => /[^\r\n]+/,
     param_name: () => /[a-zA-Z_][a-zA-Z0-9_']*/,
