@@ -91,10 +91,32 @@ module.exports = grammar({
 
     // ---------------------------------------------------------------
     // D) Inline code: [ ... ]
+    //    As in odoc, the code may contain balanced brackets, so
+    //    [[@alloc stack]] is one code span whose content is
+    //    [@alloc stack]. Escaped brackets (\[ \]) don't count.
+    //    The pieces of the content are hidden, so inline_code_content
+    //    stays a single node with no visible children.
     // ---------------------------------------------------------------
     inline_code: ($) => seq("[", optional($.inline_code_content), "]"),
 
-    inline_code_content: () => /[^\]\n]+/,
+    inline_code_content: ($) => repeat1($._inline_code_part),
+
+    _inline_code_part: ($) =>
+      choice($._inline_code_text, $._inline_code_group),
+
+    // A run of anything but brackets and newlines. A backslash takes
+    // the next character with it, so \[ and \] never open or close.
+    _inline_code_text: () => /([^\[\]\\\r\n]|\\[^\r\n])+/,
+
+    _inline_code_group: ($) =>
+      seq(
+        $._inline_code_open,
+        repeat($._inline_code_part),
+        $._inline_code_close,
+      ),
+
+    _inline_code_open: () => /\[/,
+    _inline_code_close: () => /\]/,
 
     // ---------------------------------------------------------------
     // E) Inline markup: {b ...} {i ...} {e ...} {^ ...} {_ ...}

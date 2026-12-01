@@ -691,6 +691,11 @@
     }
   },
   {
+    "type": "inline_code_content",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "italic",
     "named": true,
     "fields": {
@@ -2582,10 +2587,6 @@
   },
   {
     "type": "indexlist_directive",
-    "named": true
-  },
-  {
-    "type": "inline_code_content",
     "named": true
   },
   {

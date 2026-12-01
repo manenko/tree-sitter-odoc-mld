@@ -316,8 +316,56 @@
       ]
     },
     "inline_code_content": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_inline_code_part"
+      }
+    },
+    "_inline_code_part": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_inline_code_text"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_inline_code_group"
+        }
+      ]
+    },
+    "_inline_code_text": {
       "type": "PATTERN",
-      "value": "[^\\]\\n]+"
+      "value": "([^\\[\\]\\\\\\r\\n]|\\\\[^\\r\\n])+"
+    },
+    "_inline_code_group": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_inline_code_open"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_inline_code_part"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_inline_code_close"
+        }
+      ]
+    },
+    "_inline_code_open": {
+      "type": "PATTERN",
+      "value": "\\["
+    },
+    "_inline_code_close": {
+      "type": "PATTERN",
+      "value": "\\]"
     },
     "bold": {
       "type": "SEQ",
@@ -1716,5 +1764,6 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
